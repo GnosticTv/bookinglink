@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Be Our Guest | Gnostic TV</title>
+<meta name="description" content="Apply to be a guest on a Gnostic TV show. The evolution of frequency-forward media." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #07070a;
+    --bg-elev: #0e0e12;
+    --bg-card: #14141a;
+    --line: rgba(255,255,255,0.08);
+    --line-strong: rgba(255,255,255,0.18);
+    --text: #ece9e0;
+    --text-muted: #8a857a;
+    --text-dim: #5e5a52;
+    --emerald: #22c984;
+    --emerald-soft: #1a8e60;
+    --emerald-glow: rgba(34, 201, 132, 0.35);
+    --gold: #d4b06f;
+    --gold-soft: #8a7144;
+    --serif: 'Fraunces', 'Times New Roman', serif;
+    --sans: 'Outfit', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* Atmospheric background glow */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -20%; left: 50%;
+    transform: translateX(-50%);
+    width: 1200px; height: 1200px;
+    background: radial-gradient(circle at center,
+      rgba(34, 201, 132, 0.08) 0%,
+      rgba(34, 201, 132, 0.03) 30%,
+      transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(40px);
+  }
+
+  /* Grain texture overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.4 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: overlay;
+  }
+
+  main, nav, footer { position: relative; z-index: 2; }
+
+  /* NAV */
+  nav {
+    padding: 32px 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 300;
+    font-variation-settings: "SOFT" 80;
+    letter-spacing: -0.02em;
+  }
+  .brand .gem { width: 14px; height: 14px; }
+  .brand-mark { color: var(--text); }
+  .brand-tag {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-left: 4px;
+    align-self: flex-end;
+    padding-bottom: 8px;
+  }
+  .nav-link {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .nav-link:hover { color: var(--emerald); }
+
+  /* HERO */
+  .hero {
+    padding: 12vh 6vw 14vh;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--emerald);
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeUp 1s ease-out 0.1s forwards;
+  }
+  .eyebrow .dot {
+    width: 6px; height: 6px;
+    background: var(--emerald);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--emerald-glow);
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(48px, 8.5vw, 132px);
+    font-weight: 300;
+    font-variation-settings: "opsz" 144, "SOFT" 60;
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 1.2s ease-out 0.3s forwards;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+    color: var(--emerald);
+  }
+  .hero-lead {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 640px;
+    line-height: 1.45;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 1.2s ease-out 0.5s forwards;
+  }
+  .hero-body {
+    font-size: 17px;
+    color: var(--text);
+    max-width: 560px;
+    line-height: 1.75;
+    opacity: 0;
+    animation: fadeUp 1.2s ease-out 0.7s forwards;
+  }
+
+  /* Floating gem mark */
+  .gem-float {
+    position: absolute;
+    top: 14vh;
+    right: 8vw;
+    width: 180px;
+    height: 180px;
+    opacity: 0;
+    animation: fadeIn 2s ease-out 0.9s forwards, float 6s ease-in-out 0.9s infinite;
+  }
+  .gem-float svg {
+    width: 100%; height: 100%;
+    filter: drop-shadow(0 0 40px var(--emerald-glow));
+  }
+
+  /* SECTION DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+    margin: 0 6vw;
+  }
+
+  /* PROCESS SECTIONS */
+  .process {
+    padding: 14vh 6vw;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .process-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .step-num {
+    font-family: var(--serif);
+    font-size: 140px;
+    font-weight: 300;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+    font-style: italic;
+    line-height: 0.85;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line-strong);
+    letter-spacing: -0.04em;
+    position: relative;
+  }
+  .step-num::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -24px;
+    width: 60px;
+    height: 1px;
+    background: var(--emerald);
+  }
+  .step-label {
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--emerald);
+    margin-bottom: 24px;
+    display: block;
+  }
+  .step-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4.5vw, 56px);
+    font-weight: 300;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-bottom: 28px;
+  }
+  .step-title em {
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+    color: var(--gold);
+  }
+  .step-text {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 580px;
+    line-height: 1.75;
+    margin-bottom: 40px;
+  }
+
+  /* PRIMARY BUTTON */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 32px;
+    background: var(--emerald);
+    color: var(--bg);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border: none;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--emerald) 0%, #2ee69a 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px -10px var(--emerald-glow);
+  }
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-primary .arrow {
+    position: relative; z-index: 1;
+    transition: transform 0.3s ease;
+  }
+  .btn-primary:hover .arrow { transform: translateX(4px); }
+
+  /* BOOKING CARDS */
+  .booking-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 16px;
+  }
+  .booking-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    padding: 40px 32px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 260px;
+  }
+  .booking-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--emerald), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+  }
+  .booking-card:hover {
+    border-color: var(--emerald-soft);
+    transform: translateY(-4px);
+    background: linear-gradient(180deg, var(--bg-card) 0%, rgba(34, 201, 132, 0.04) 100%);
+  }
+  .booking-card:hover::before { transform: translateX(0); }
+
+  .booking-tag {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .booking-days {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 300;
+    font-variation-settings: "opsz" 144, "SOFT" 70;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .booking-days em {
+    font-style: italic;
+    color: var(--emerald);
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+  }
+  .booking-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: auto;
+    padding-bottom: 32px;
+  }
+  .booking-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--emerald);
+    font-weight: 500;
+    margin-top: auto;
+  }
+  .booking-cta .arrow {
+    transition: transform 0.3s ease;
+  }
+  .booking-card:hover .booking-cta .arrow {
+    transform: translateX(6px);
+  }
+
+  /* DETAILS / WHAT TO EXPECT */
+  .details {
+    padding: 14vh 6vw;
+    max-width: 1400px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, transparent 0%, rgba(34, 201, 132, 0.02) 50%, transparent 100%);
+  }
+  .details-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+  .details-header .eyebrow {
+    justify-content: center;
+  }
+  .details-header h2 {
+    font-family: var(--serif);
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 300;
+    font-variation-settings: "opsz" 144, "SOFT" 60;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .details-header h2 em {
+    font-style: italic;
+    color: var(--emerald);
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+  }
+  .details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-bottom: 80px;
+  }
+  .detail-cell {
+    background: var(--bg);
+    padding: 48px 36px;
+    transition: background 0.4s ease;
+  }
+  .detail-cell:hover {
+    background: var(--bg-elev);
+  }
+  .detail-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: block;
+  }
+  .detail-title {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 400;
+    font-variation-settings: "opsz" 144, "SOFT" 70;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: -0.015em;
+  }
+  .detail-text {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .power-quote {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .power-quote::before, .power-quote::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px; height: 8px;
+    background: var(--emerald);
+    border-radius: 50%;
+    box-shadow: 0 0 16px var(--emerald-glow);
+  }
+  .power-quote::before { top: -4px; }
+  .power-quote::after { bottom: -4px; }
+  .power-quote p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(22px, 2.6vw, 30px);
+    font-weight: 300;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+    line-height: 1.45;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .power-quote p strong {
+    font-style: normal;
+    color: var(--emerald);
+    font-weight: 400;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 14vh 6vw 8vh;
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: center;
+    border-top: 1px solid var(--line);
+  }
+  .footer-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+  .footer-cta {
+    display: inline-block;
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 300;
+    font-variation-settings: "opsz" 144, "SOFT" 80;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 8px;
+    transition: all 0.4s ease;
+    margin-bottom: 12px;
+  }
+  .footer-cta em {
+    font-style: italic;
+    color: var(--emerald);
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+  }
+  .footer-cta:hover {
+    border-color: var(--emerald);
+    letter-spacing: -0.015em;
+  }
+  .footer-arrow {
+    display: inline-block;
+    margin-left: 16px;
+    transition: transform 0.4s ease;
+    color: var(--emerald);
+  }
+  .footer-cta:hover .footer-arrow {
+    transform: translate(8px, -8px);
+  }
+  .footer-meta {
+    margin-top: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(3deg); }
+  }
+  @keyframes gemRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 24px 6vw; }
+    .brand { font-size: 22px; }
+    .brand-tag { font-size: 9px; padding-bottom: 6px; }
+    .nav-link { font-size: 11px; }
+
+    .hero { padding: 8vh 6vw 10vh; }
+    .gem-float {
+      width: 100px; height: 100px;
+      top: 6vh; right: 6vw;
+    }
+
+    .process { padding: 10vh 6vw; }
+    .process-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .step-num { font-size: 88px; }
+    .step-num::after { bottom: -16px; }
+
+    .booking-grid {
+      grid-template-columns: 1fr;
+    }
+    .booking-card { min-height: auto; padding: 32px 24px; }
+    .booking-days { font-size: 28px; }
+
+    .details { padding: 10vh 6vw; }
+    .details-grid { grid-template-columns: 1fr; }
+    .detail-cell { padding: 36px 28px; }
+
+    footer { padding: 10vh 6vw 6vh; }
+    .footer-cta { font-size: 32px; }
+    .footer-meta { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <svg class="gem" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2L4 9L12 22L20 9L12 2Z" fill="#22c984" stroke="#22c984" stroke-linejoin="round"/>
+      <path d="M4 9H20M12 2V22M8 5L12 9L16 5M8 13L12 9L16 13" stroke="#0a4f30" stroke-width="0.7"/>
+    </svg>
+    <span class="brand-mark">gnostic</span>
+    <span class="brand-tag">tele-consciousness™</span>
+  </div>
+  <a href="https://gnostictv.com/catalog" class="nav-link" target="_blank" rel="noopener">Catalog →</a>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="gem-float">
+      <svg viewBox="0 0 100 100" fill="none">
+        <defs>
+          <linearGradient id="gemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#3eecaa"/>
+            <stop offset="100%" stop-color="#0e7a4d"/>
+          </linearGradient>
+        </defs>
+        <path d="M50 8L18 38L50 92L82 38L50 8Z" fill="url(#gemGrad)" opacity="0.95"/>
+        <path d="M18 38H82M50 8V92M30 22L50 38L70 22M30 54L50 38L70 54" stroke="#053a25" stroke-width="0.8" opacity="0.6"/>
+        <path d="M50 8L34 38L50 38L50 8Z" fill="#5af0b7" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <div class="eyebrow">
+      <span class="dot"></span>
+      <span>Guest Invitation</span>
+    </div>
+
+    <h1>You've been<br/>invited <em>onto</em><br/>the show.</h1>
+
+    <p class="hero-lead">
+      The evolution of frequency-forward media has arrived, and we'd love to have you in the conversation.
+    </p>
+
+    <p class="hero-body">
+      Welcome aboard. Pick the day that fits your week and lock it in. Recording details are below. Show up sharp, the rest is on us.
+    </p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- STEP 01 -->
+  <section class="process reveal">
+    <div class="process-grid">
+      <div class="step-num">01</div>
+      <div>
+        <span class="step-label">Schedule</span>
+        <h2 class="step-title">Pick <em>your day.</em></h2>
+        <p class="step-text">
+          Two booking links below. One for early/late week, one for mid-week. Choose the slot that fits your availability and you're locked in. You'll get a confirmation email with the recording details.
+        </p>
+
+        <div class="booking-grid">
+          <a href="https://bookings.cloud.microsoft/bookwithme/user/9961f479298f480a892856df9a964a7d%40gnostictv.com/meetingtype/725GOSyMnk-ecYuw3CEekw2?bookingcode=d0762dab-9274-477e-a111-8a6e16aeb94b&anonymous&ismsaljsauthenabled" class="booking-card" target="_blank" rel="noopener">
+            <span class="booking-tag">Option A</span>
+            <h3 class="booking-days">Monday <em>or</em> Friday</h3>
+            <p class="booking-desc">Bookend the week. Best if you want a fresh-week start or a Friday close.</p>
+            <span class="booking-cta">
+              <span>Book this slot</span>
+              <svg class="arrow" width="12" height="12" viewBox="0 0 14 14" fill="none">
+                <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </a>
+
+          <a href="https://bookings.cloud.microsoft/bookwithme/user/9961f479298f480a892856df9a964a7d%40gnostictv.com/meetingtype/ApUjvbxeCUaKqkMKNDh4ng2?bookingcode=8a49eff2-b215-4ee5-a892-18649795e425&anonymous&ismsaljsauthenabled" class="booking-card" target="_blank" rel="noopener">
+            <span class="booking-tag">Option B</span>
+            <h3 class="booking-days">Tue <em>·</em> Wed <em>·</em> Thu</h3>
+            <p class="booking-desc">Mid-week recording. The most flexible window, with three days to choose from.</p>
+            <span class="booking-cta">
+              <span>Book this slot</span>
+              <svg class="arrow" width="12" height="12" viewBox="0 0 14 14" fill="none">
+                <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- STEP 03 / DETAILS -->
+  <section class="details reveal">
+    <div class="details-header">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        <span>Recording Details</span>
+      </div>
+      <h2>Come in <em>sharp.</em></h2>
+    </div>
+
+    <div class="details-grid">
+      <div class="detail-cell">
+        <span class="detail-num">i.</span>
+        <h3 class="detail-title">15 to 20 minutes</h3>
+        <p class="detail-text">A focused interview, long enough to go deep, short enough to keep every minute valuable. We do the prep so you can stay in flow.</p>
+      </div>
+      <div class="detail-cell">
+        <span class="detail-num">ii.</span>
+        <h3 class="detail-title">Distributed across YouTube and our social platforms</h3>
+        <p class="detail-text">Your episode goes out across the Gnostic TV ecosystem: YouTube, social channels, and our on-demand catalog at gnostictv.com.</p>
+      </div>
+      <div class="detail-cell">
+        <span class="detail-num">iii.</span>
+        <h3 class="detail-title">Public viewing &amp; sharing</h3>
+        <p class="detail-text">The content is free to watch and free to share. Built to travel, built to be seen. You'll get the links to repost on your own channels.</p>
+      </div>
+    </div>
+
+    <div class="power-quote">
+      <p>
+        This is the power move. <strong>Not just to be seen,</strong> but recognized at a higher level.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-eyebrow">Want to see what you're walking into?</p>
+  <a href="https://gnostictv.com/catalog" class="footer-cta" target="_blank" rel="noopener">
+    Visit <em>all the shows</em>
+    <span class="footer-arrow">↗</span>
+  </a>
+  <div class="footer-meta">
+    <span>Gnostic TV · Tele-Consciousness™</span>
+    <span>Frequency-forward media</span>
+    <span>Watch free · On demand</span>
+  </div>
+</footer>
+
+<script>
+  // Reveal sections on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
