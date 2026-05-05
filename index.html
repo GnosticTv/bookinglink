@@ -487,6 +487,118 @@
     font-weight: 400;
   }
 
+  /* SYMPOSIUM CASTING CALL */
+  .symposium {
+    padding: 12vh 6vw;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .symposium-panel {
+    background: linear-gradient(160deg, var(--bg-elev) 0%, rgba(34, 201, 132, 0.06) 60%, rgba(212, 176, 111, 0.04) 100%);
+    border: 1px solid var(--line-strong);
+    padding: 96px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .symposium-panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--emerald), transparent);
+    opacity: 0.6;
+  }
+  .symposium-panel::after {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle at center, var(--emerald-glow) 0%, transparent 60%);
+    opacity: 0.3;
+    pointer-events: none;
+    filter: blur(60px);
+  }
+  .casting-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--emerald);
+    margin-bottom: 40px;
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+  }
+  .casting-light {
+    width: 8px; height: 8px;
+    background: var(--emerald);
+    border-radius: 50%;
+    box-shadow: 0 0 16px var(--emerald-glow), 0 0 32px var(--emerald-glow);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  .symposium-question {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 300;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+    color: var(--gold);
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+  }
+  .symposium-headline {
+    font-family: var(--serif);
+    font-size: clamp(40px, 6.2vw, 88px);
+    font-weight: 300;
+    font-variation-settings: "opsz" 144, "SOFT" 60;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    margin-bottom: 56px;
+    max-width: 1000px;
+    position: relative;
+    z-index: 1;
+  }
+  .symposium-headline em {
+    font-style: italic;
+    color: var(--emerald);
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+  }
+  .symposium-body {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(18px, 1.9vw, 23px);
+    font-weight: 300;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+    line-height: 1.55;
+    color: var(--text);
+    max-width: 760px;
+    margin-bottom: 56px;
+    position: relative;
+    z-index: 1;
+  }
+  .symposium-body strong {
+    font-style: normal;
+    color: var(--emerald);
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+  .symposium-cta-wrap {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 900px) {
+    .symposium { padding: 8vh 6vw; }
+    .symposium-panel { padding: 56px 32px; }
+    .casting-tag { margin-bottom: 28px; }
+    .symposium-headline { margin-bottom: 36px; }
+    .symposium-body { margin-bottom: 36px; }
+  }
+
   /* FOOTER */
   footer {
     padding: 14vh 6vw 8vh;
@@ -742,6 +854,31 @@
       <p>
         This is the power move. <strong>Not just to be seen,</strong> but recognized at a higher level.
       </p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SYMPOSIUM CASTING CALL -->
+  <section class="symposium reveal">
+    <div class="symposium-panel">
+      <div class="casting-tag">
+        <span class="casting-light"></span>
+        <span>Now Casting</span>
+      </div>
+      <p class="symposium-question">Ready to level up?</p>
+      <h2 class="symposium-headline">Apply to our<br/><em>Upcoming Symposiums.</em></h2>
+      <p class="symposium-body">
+        Gnostic TV's Symposium Tele-Series is a sacred stage for rising icons, paradigm-shifters, and encoded messengers. Viewers don't just tune in. They take action. Because <strong>frequency backed by credibility converts.</strong> This is where thought leaders become soul celebrities in the new frequency economy.
+      </p>
+      <div class="symposium-cta-wrap">
+        <a href="https://gnostictv.com/pages/upcoming-symposiums" class="btn-primary" target="_blank" rel="noopener">
+          <span>View Upcoming Symposiums</span>
+          <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
     </div>
   </section>
 
